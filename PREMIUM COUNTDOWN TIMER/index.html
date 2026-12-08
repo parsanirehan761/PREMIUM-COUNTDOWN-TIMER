@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#100a19">
+    <title>Chronos — Countdown Experience</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%23302047'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M21 13h22v6l-8 10 8 10v12H21V39l8-10-8-10v-6Zm5 4 6 8 6-8H26Zm0 30h12l-6-8-6 8Z' fill='%23f8f7fc'/%3E%3Cpath d='M28 43h8l-4-5z' fill='%23f0c77b'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="scene">
+      <div class="backdrop" aria-hidden="true">
+        <div class="backdrop__gold-ribbon"></div>
+        <div class="backdrop__plum-ribbon"></div>
+        <div class="backdrop__lower-ribbon"></div>
+        <div class="backdrop__grain"></div>
+      </div>
+
+      <section class="countdown-card" aria-label="Countdown and milestone tracker">
+        <button class="settings-toggle" type="button" aria-label="Configure countdown" aria-expanded="false" aria-controls="settings-panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Z"></path>
+            <path d="m19.4 13.5 1.1.9-1.6 2.8-1.4-.5a7.8 7.8 0 0 1-1.4.8l-.2 1.5h-3.2l-.3-1.5a7.8 7.8 0 0 1-1.4-.8l-1.4.5-1.6-2.8 1.1-.9a7.4 7.4 0 0 1 0-1.6l-1.1-.9 1.6-2.8 1.4.5a7.8 7.8 0 0 1 1.4-.8l.3-1.5h3.2l.2 1.5a7.8 7.8 0 0 1 1.4.8l1.4-.5 1.6 2.8-1.1.9a7.4 7.4 0 0 1 0 1.6Z"></path>
+          </svg>
+        </button>
+
+        <form class="settings-panel" id="settings-panel" hidden>
+          <label for="target-date">Countdown target</label>
+          <div class="settings-panel__row">
+            <input id="target-date" name="target" type="datetime-local" required>
+            <button type="submit">Set date</button>
+          </div>
+          <p>Milestones update automatically from your target.</p>
+        </form>
+
+        <div class="countdown" aria-label="Time remaining">
+          <div class="time-unit" data-unit="days">
+            <div class="digit-pair" aria-label="Days">
+              <span class="digit" data-digit="days-tens">0</span>
+              <span class="digit" data-digit="days-ones">0</span>
+            </div>
+            <span class="unit-label">Days</span>
+          </div>
+          <span class="time-separator" aria-hidden="true"><i></i><i></i></span>
+          <div class="time-unit" data-unit="hours">
+            <div class="digit-pair" aria-label="Hours">
+              <span class="digit" data-digit="hours-tens">0</span>
+              <span class="digit" data-digit="hours-ones">0</span>
+            </div>
+            <span class="unit-label">Hours</span>
+          </div>
+          <span class="time-separator" aria-hidden="true"><i></i><i></i></span>
+          <div class="time-unit" data-unit="minutes">
+            <div class="digit-pair" aria-label="Minutes">
+              <span class="digit" data-digit="minutes-tens">0</span>
+              <span class="digit" data-digit="minutes-ones">0</span>
+            </div>
+            <span class="unit-label">Mins</span>
+          </div>
+          <span class="time-separator" aria-hidden="true"><i></i><i></i></span>
+          <div class="time-unit" data-unit="seconds">
+            <div class="digit-pair" aria-label="Seconds">
+              <span class="digit" data-digit="seconds-tens">0</span>
+              <span class="digit" data-digit="seconds-ones">0</span>
+            </div>
+            <span class="unit-label">Secs</span>
+          </div>
+        </div>
+
+        <section class="milestone-notice" aria-live="polite">
+          <div class="milestone-notice__icon" aria-hidden="true">⌛</div>
+          <div class="milestone-notice__copy">
+            <p class="eyebrow">Next milestone</p>
+            <h1 id="next-milestone-title">48 Hours Left</h1>
+            <p class="milestone-subtitle" id="next-milestone-subtitle">Don't miss out</p>
+          </div>
+        </section>
+
+        <section class="timeline" aria-label="Milestone progress">
+          <div class="timeline__track" aria-hidden="true">
+            <span class="timeline__track-base"></span>
+            <span class="timeline__track-progress"></span>
+          </div>
+          <ol class="timeline__steps" id="milestone-timeline">
+            <li class="timeline-step" data-milestone="week">
+              <span class="timeline-step__marker" aria-hidden="true">✓</span>
+              <span class="timeline-step__label">1 week</span>
+            </li>
+            <li class="timeline-step" data-milestone="two-days">
+              <span class="timeline-step__marker" aria-hidden="true">⌛</span>
+              <span class="timeline-step__label">2d</span>
+            </li>
+            <li class="timeline-step" data-milestone="one-day">
+              <span class="timeline-step__marker" aria-hidden="true">🔥</span>
+              <span class="timeline-step__label">1 day</span>
+            </li>
+            <li class="timeline-step" data-milestone="zero">
+              <span class="timeline-step__marker" aria-hidden="true">⚡</span>
+              <span class="timeline-step__label">0d</span>
+            </li>
+            <li class="timeline-step" data-milestone="final">
+              <span class="timeline-step__marker" aria-hidden="true">🗓️</span>
+              <span class="timeline-step__label">Day!</span>
+            </li>
+          </ol>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
